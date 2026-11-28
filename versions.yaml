@@ -9,7 +9,7 @@
     swtpm, passt, bin/spin-machine and guest/shirudo, the static shirudo the guest runs.
     `demo machine` downloads it, checks this sha256 and the tarball's Sigstore bundle (release.yml
     at refs/heads/main), and unpacks it in work/machine. A bump is a whole run,
-    `go tool task clean && go tool task`, and moves shirudo-operator with it.
+    `task clean && task`, and moves shirudo-operator with it.
 
 - name: shirudo-operator
   kind: download
@@ -32,11 +32,11 @@
   note: >-
     upatch.dev's registry: CVE-2025-24813's upatch, built and signed by its tools/build with this
     run's key, and its payloads/ and tools/test, run unchanged in the guest. After the bump:
-    `go tool task operator stage cve`.
+    `task operator stage cve`.
 
 - name: actionlint
   kind: module
   source: github.com/rhysd/actionlint/cmd/actionlint
   version: v1.7.12
   track: github-release https://github.com/rhysd/actionlint
-  note: go tool task lint:workflows, which go tool task lint runs. spin's version.
+  note: task lint:workflows, which task lint runs. spin's version.

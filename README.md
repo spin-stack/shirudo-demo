@@ -26,7 +26,7 @@ While the repository is private, `gh release download --repo spin-stack/shirudo-
 
 `./demo run` runs every step in order and stops at the first failure; `./demo STEP` runs one. `work/` holds what it builds and `evidence/` what the guest printed (`WORK`, `EVIDENCE` move them). `./demo stop` and `rm -rf work` start over.
 
-From a checkout, `go tool task` runs the same steps with Go, skipping those whose results are already there; `go tool task clean` starts over.
+From a checkout, `task` runs the same steps with Go, skipping those whose results are already there; `task clean` starts over. It is go-tools' task command, installed once with `go install github.com/spin-stack/go-tools/cmd/task@latest`.
 
 ## What it shows
 

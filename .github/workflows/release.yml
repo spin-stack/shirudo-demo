@@ -34,18 +34,20 @@ jobs:
         with:
           go-version-file: go.mod
 
+      - uses: spin-stack/go-tools@116dfa6befab594f25ad4553e375061e3fa80f27 # v20261128.01
+
       - name: The binaries
-        run: go tool task release:build
+        run: task release:build
 
       - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
 
       - name: Sign the tarball
         env:
           IDENTITY: ${{ github.server_url }}/${{ github.repository }}/.github/workflows/release.yml@${{ github.ref }}
-        run: go tool task release:sign
+        run: task release:sign
 
       - name: The release
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.sha }}
-        run: go tool task release
+        run: task release
