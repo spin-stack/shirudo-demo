@@ -3,7 +3,7 @@ module github.com/spin-stack/shirudo-demo
 go 1.27.3
 
 require (
-	github.com/spin-stack/go-tools v0.20261127.15
+	github.com/spin-stack/go-tools v0.20261128.1
 	golang.org/x/sys v0.50.0
 )
 
@@ -75,5 +75,3 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 	k8s.io/klog/v2 v2.140.0 // indirect
 )
-
-tool github.com/spin-stack/go-tools/cmd/task

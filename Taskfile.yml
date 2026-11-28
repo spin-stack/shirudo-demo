@@ -142,7 +142,7 @@ tasks:
       - '{{.DEMO}} obs'
 
   stop:
-    desc: Power the guest off. work/disk.qcow2 and work/tpm stay, so `go tool task boot init` boots the same machine again.
+    desc: Power the guest off. work/disk.qcow2 and work/tpm stay, so `task boot init` boots the same machine again.
     deps: [bin]
     cmds:
       - '{{.DEMO}} stop'
