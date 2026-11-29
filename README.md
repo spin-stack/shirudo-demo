@@ -22,7 +22,7 @@ tar -xzf shirudo-demo_linux_amd64.tar.gz && cd shirudo-demo
 ./demo run
 ```
 
-While the repository is private, `gh release download --repo spin-stack/shirudo-demo --pattern '*'` fetches the same files.
+`gh release download --repo spin-stack/shirudo-demo --pattern '*'` fetches the same files.
 
 `./demo run` runs every step in order and stops at the first failure; `./demo STEP` runs one. `work/` holds what it builds and `evidence/` what the guest printed (`WORK`, `EVIDENCE` move them). `./demo stop` and `rm -rf work` start over.
 
@@ -39,11 +39,11 @@ From a checkout, `task` runs the same steps with Go, skipping those whose result
 - An x86_64 Linux host with KVM your user can open.
 - git (the registry is cloned at its pin), `cosign`, and `curl` or `gh`. No Go, no Docker.
 - About 15 GB of disk and 8 GB of memory; the guest gets 4 GiB (`MEMORY_MB`).
-- A host where passt can make its user namespace. Where AppArmor refuses it, `./demo check` stops and prints the two commands that install passt's own profile, once, as root:
+- A host where passt can make its user namespace. Where AppArmor refuses it, `./demo check` stops and prints the two commands that install passt's own profile, once, as root, with the pinned release's path in them. They are:
 
   ```sh
-  work/machine/spin-machine-v20261126.04-linux-x86_64/usr/share/spin-stack/bin/spin-machine apparmor \
-    --release "$PWD/work/machine/spin-machine-v20261126.04-linux-x86_64/usr/share/spin-stack" |
+  release=$(echo "$PWD"/work/machine/spin-machine-*-linux-x86_64/usr/share/spin-stack)
+  "$release/bin/spin-machine" apparmor --release "$release" |
     sudo tee /etc/apparmor.d/spin-machine-passt >/dev/null
   sudo apparmor_parser -r /etc/apparmor.d/spin-machine-passt
   ```
