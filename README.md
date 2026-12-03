@@ -37,7 +37,7 @@ From a checkout, `task` runs the same steps with Go, skipping those whose result
 ## What you need
 
 - An x86_64 Linux host with KVM your user can open.
-- git (the registry is cloned at its pin), `cosign`, and `curl` or `gh`. No Go, no Docker.
+- git (the registry is cloned at its pin), `cosign` v3.1.5 or later (an older one can accept a forged bundle, GHSA-2j42-fv92-333f), and `curl` or `gh`. No Go, no Docker.
 - About 15 GB of disk and 8 GB of memory; the guest gets 4 GiB (`MEMORY_MB`).
 - A host where passt can make its user namespace. Where AppArmor refuses it, `./demo check` stops and prints the two commands that install passt's own profile, once, as root, with the pinned release's path in them. They are:
 

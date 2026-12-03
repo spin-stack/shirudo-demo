@@ -11,7 +11,7 @@ if [ "${1:-}" = --steps ]; then
 	cd "$2"
 	unset WORK EVIDENCE
 	if ! command -v cosign >/dev/null; then
-		cosign() { docker run --rm -v "$PWD:$PWD" -w "$PWD" ghcr.io/sigstore/cosign/cosign:v2.6.1 "$@"; }
+		cosign() { docker run --rm -v "$PWD:$PWD" -w "$PWD" ghcr.io/sigstore/cosign/cosign:v3.1.6 "$@"; }
 	fi
 	step() {
 		printf '\033[1;32m$\033[0m %s\n' "$*"
