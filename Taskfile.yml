@@ -57,14 +57,14 @@ tasks:
       - cd '{{.OUT}}' && sha256sum shirudo-demo_linux_amd64.tar.gz > checksums.txt
 
   release:sign:
-    desc: Sign release:build's tarball with Sigstore, keyless, as the workflow IDENTITY names, and verify the bundle against that identity.
+    desc: Sign release:build's tarball with go-tools' sign, keyless ECDSA P-384 as the job's workflow (id-token write), and verify the bundle against IDENTITY, that workflow.
     vars:
       TARBALL: '{{.ROOT_DIR}}/_output/release/shirudo-demo_linux_amd64.tar.gz'
     preconditions:
       - sh: test -n "${IDENTITY:-}"
         msg: 'IDENTITY is the signing workflow, <server>/<repo>/.github/workflows/release.yml@<ref>: release.yml sets it'
     cmds:
-      - cosign sign-blob --yes --bundle '{{.TARBALL}}.sigstore.json' '{{.TARBALL}}'
+      - sign blob '{{.TARBALL}}'
       - >-
         cosign verify-blob --bundle '{{.TARBALL}}.sigstore.json' --certificate-identity "$IDENTITY"
         --certificate-oidc-issuer https://token.actions.githubusercontent.com '{{.TARBALL}}'

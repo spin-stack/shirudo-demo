@@ -5,6 +5,7 @@ package main
 import (
 	"bytes"
 	"crypto/sha256"
+	"crypto/sha512"
 	"encoding/hex"
 	"errors"
 	"fmt"
@@ -59,11 +60,11 @@ func (d *demo) fetchRelease() error {
 func fetch(e versions.Entry, dir string) error {
 	tarball := filepath.Join(dir, path.Base(e.URL()))
 	say("%s %s: downloading %s", e.Name, e.Version, e.URL())
-	sum, err := download(e.URL(), tarball)
+	pinned, signed, err := download(e.URL(), tarball)
 	if err != nil {
 		return err
 	}
-	if got := hex.EncodeToString(sum); got != e.Pin {
+	if got := hex.EncodeToString(pinned[:]); got != e.Pin {
 		return fmt.Errorf("%s: sha256 %s, versions.yaml pins %s", e.URL(), got, e.Pin)
 	}
 	say("%s %s: sha256 %s, as pinned", e.Name, e.Version, e.Pin)
@@ -75,7 +76,7 @@ func fetch(e versions.Entry, dir string) error {
 	if err != nil {
 		return err
 	}
-	if err := policy.Check(bundle.Bytes(), sum); err != nil {
+	if err := policy.Check(bundle.Bytes(), signed); err != nil {
 		return fmt.Errorf("%s.sigstore.json: %w", e.URL(), err)
 	}
 	say("%s %s: signed by %s@%s", e.Name, e.Version, machineWorkflow, machineRef)
@@ -85,20 +86,24 @@ func fetch(e versions.Entry, dir string) error {
 	return os.Remove(tarball)
 }
 
-func download(url, path string) ([]byte, error) {
+// download writes url to path and answers its sha256, what versions.yaml pins, and its SHA-384,
+// what the release's P-384 signature is over.
+func download(url, path string) (pinned [sha256.Size]byte, signed [sha512.Size384]byte, err error) {
 	f, err := os.Create(path)
 	if err != nil {
-		return nil, err
+		return pinned, signed, err
 	}
-	h := sha256.New()
-	err = get(url, io.MultiWriter(f, h))
+	h256, h384 := sha256.New(), sha512.New384()
+	err = get(url, io.MultiWriter(f, h256, h384))
 	if cerr := f.Close(); err == nil {
 		err = cerr
 	}
 	if err != nil {
-		return nil, errors.Join(err, os.Remove(path))
+		return pinned, signed, errors.Join(err, os.Remove(path))
 	}
-	return h.Sum(nil), nil
+	copy(pinned[:], h256.Sum(nil))
+	copy(signed[:], h384.Sum(nil))
+	return pinned, signed, nil
 }
 
 func get(url string, w io.Writer) error {
