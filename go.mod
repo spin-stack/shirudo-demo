@@ -1,6 +1,6 @@
 module github.com/spin-stack/shirudo-demo
 
-go 1.27.3
+go 1.27.5
 
 require (
 	github.com/spin-stack/go-tools v0.20261206.1
