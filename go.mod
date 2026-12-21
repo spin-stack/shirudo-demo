@@ -3,7 +3,7 @@ module github.com/spin-stack/shirudo-demo
 go 1.27.5
 
 require (
-	github.com/spin-stack/go-tools v0.20261214.1
+	github.com/spin-stack/go-tools v0.20261218.1
 	golang.org/x/sys v0.51.0
 )
 
